@@ -33,7 +33,7 @@ then find $dir -type f -name "$name"
 elif [ -z "$out" ]
 then find $dir -type f -name "$name" -exec grep -H -E -e "$in" {} \;
 else
-  for f in `find $dir -type f -name "$name" -exec grep -l -R -e "$in" {} \;`
+  for f in `find $dir -type f -name "$name" -exec grep -l -E -e "$in" {} \;`
   do subst "$in" "$out" $f $f
   done
 fi

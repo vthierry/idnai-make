@@ -154,9 +154,7 @@ docs/index.html: README.md ./node_modules/docdash2 .~/mk.js .~/bin.js $(shell ls
 	jsdoc -c ./node_modules/docdash2/config.json -t ./node_modules/docdash2 -R README.md -d docs $(sort $(wildcard src/*js) $(wildcard docs/*js)) .~/mk.js .~/bin.js
 
 linkcheck:
-	for l in `cat docs/*.html | tr ">" "\n" | tr "<" "\n" | grep -E '(href|src) *= *.http' | sed 's/.*http/http/' | sed "s/[\"'].*//"` ;\
-	do if [ \! -z "`urlexists $$l`" ] ; then echo "Broken link: $$l" ; fi ;\
-	done
+	linkcheck docs
 
 ### Defines maple processing for file generation.
 
@@ -198,7 +196,7 @@ BUILD_LATEX = $(patsubst %.odg,%.png,$(wildcard %/*.odg)) $(patsubst %.mpl,%.mpl
 
 ifneq (,$(shell which pdflatex))
 docs/%.pdf: tex/%.tex $(wildcard tex/*.bib) $(filter-out $(LATEX_MAINS),$(wildcard tex/*.tex))
-	cd tex; pdflatex -halt-on-error -draftmode $* ; bibtex $* ; pdflatex -halt-on-error -draftmode $* ; pdflatex -halt-on-error $* ; grep -i undefined $*.log ; rm -f $*.aux $*.bbl $*.blg $*.toc $*.nav $*.snm $*.out ; ok=
+	cd tex; pdflatex -halt-on-error $* ; bibtex $* ; pdflatex -halt-on-error -draftmode $* ; pdflatex -halt-on-error $* ; grep -i undefined $*.log ; rm -f $*.aux $*.bbl $*.blg $*.toc $*.nav $*.snm $*.out ; ok=
 	mv tex/$*.pdf $@ 
 	git add $@
 
