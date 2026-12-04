@@ -44,7 +44,6 @@ then command="bash" ; if [ -z "$title" ] ; then title="Terminal: `pwd | sed s/^.
 else command="bash -c '$*$bye'"
 fi
 if [ -z "$title" ] ; then title="`basename $(echo $1 | awk '{print $1}')`" ; fi
-if $minimized ; then needfor ydotool ; needfor ydotoold ; fi
 
 terminal() {
   if [ \! -z "`which lxterminal`" ]
@@ -65,6 +64,7 @@ terminal &
 
 if $minimized ; then
   sleep 0.5
-  if ps -e | grep mate-session > /dev/null ; then ydotool 18:1 120:1 18:0 120:0 ; fi
+  if [ \! -z "`which xdotool`" ] ; then xdotool key Alt+F9 ; fi
+  if [ \! -z "`which wtype`" ] ; then wtype -M Alt -k F9 -m Alt ; fi
 fi
 
